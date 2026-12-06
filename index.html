@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IS 3060 | My Lab Portfolio</title>
+
+    <style>
+        :root {
+            --navy: #172554;
+            --blue: #2563eb;
+            --light: #eff6ff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin: 0;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1e40af;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        nav a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            color: var(--navy);
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+            gap: 24px;
+        }
+
+        .lab-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 15px #0f172a08;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lab-number {
+            color: var(--blue);
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .lab-card h3 {
+            color: var(--navy);
+            font-size: 1.3rem;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+
+        .lab-card p {
+            color: var(--muted);
+        }
+
+        .skills {
+            margin: 10px 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skills span {
+            background: var(--light);
+            color: #1e40af;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        details {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        summary {
+            color: var(--blue);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        details p {
+            font-size: 0.95rem;
+        }
+
+        .reflection {
+            background: var(--light);
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .reflection h2 {
+            color: var(--navy);
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        .presentation-button {
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .presentation-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Presentation mode */
+
+        body.presentation .container {
+            max-width: 1400px;
+        }
+
+        body.presentation .lab-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        body.presentation .lab-card {
+            padding: 35px;
+        }
+
+        body.presentation .lab-card h3 {
+            font-size: 1.7rem;
+        }
+
+        body.presentation .lab-card p {
+            font-size: 1.15rem;
+        }
+
+        body.presentation .skills span {
+            font-size: 1rem;
+        }
+
+        body.presentation header {
+            padding: 35px 20px;
+        }
+
+        @media (max-width: 650px) {
+            body.presentation .lab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            nav, .presentation-button {
+                display: none;
+            }
+
+            .lab-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="tag">IS 3060 | Fall 2026</div>
+
+        <h1>My Lab Portfolio</h1>
+
+        <p>Exploring technology, business, and artificial intelligence</p>
+
+        <button
+            class="presentation-button"
+            onclick="togglePresentation()">
+            Enter Presentation Mode
+        </button>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#labs">My Labs</a>
+        <a href="#reflection">What I Learned</a>
+    </nav>
+
+    <main class="container">
+
+        <section id="about" class="intro">
+            <h2>Welcome to My Portfolio</h2>
+
+            <p>
+                This website showcases five labs I completed in
+                Introduction to Information Systems. Each project
+                helped me explore how technology, data, and
+                artificial intelligence can improve business
+                processes and decision-making.
+            </p>
+        </section>
+
+        <section id="labs">
+
+            <div class="section-heading">
+                <h2>My Class Labs</h2>
+                <p>
+                    Explore the projects, skills, and concepts
+                    I developed throughout the semester.
+                </p>
+            </div>
+
+            <div class="lab-grid">
+
+                <!-- LAB 2 -->
+
+                <article class="lab-card">
+                    <div class="lab-number">Lab 2</div>
+
+                    <h3>Tableau BI Data Visualization</h3>
+
+                    <p>
+                        Used Tableau to explore business data
+                        and create visualizations that make
+                        information easier to understand.
+                    </p>
+
+                    <div class="skills">
+                        <span>Tableau</span>
+                        <span>Business Intelligence</span>
+                        <span>Data Analysis</span>
+                    </div>
+
+                    <details>
+                        <summary>Explore this lab</summary>
+
+                        <p>
+                            This lab helped me understand how
+                            businesses can turn data into useful
+                            information. Data visualizations and
+                            dashboards can help managers identify
+                            patterns and make informed decisions.
+                        </p>
+
+                        <p>
+                            <strong>Business connection:</strong>
+                            Marketing and accounting professionals
+                            can use data visualization to evaluate
+                            performance and communicate results.
+                        </p>
+                    </details>
+                </article>
+
+                <!-- LAB 3 -->
+
+                <article class="lab-card">
+                    <div class="lab-number">Lab 3</div>
+
+                    <h3>Mobile App Using Thunkable</h3>
+
+                    <p>
+                        Designed a mobile app prototype using
+                        Thunkable to explore how technology can
+                        improve customer support.
+                    </p>
+
+                    <div class="skills">
+                        <span>App Design</span>
+                        <span>Prototyping</span>
+                        <span>User Experience</span>
+                    </div>
+
+                    <details>
+                        <summary>Explore this lab</summary>
+
+                        <p>
+                            I developed a self-service FAQ app
+                            concept with topics, answers, and
+                            support information. The project
+                            demonstrated how an interactive app
+                            can help customers find information
+                            without needing to contact support.
+                        </p>
+
+                        <p>
+                            <strong>Business connection:</strong>
+                            Businesses can use mobile applications
+                            to improve customer experiences and
+                            make information more accessible.
+                        </p>
+                    </details>
+                </article>
+
+                <!-- LAB 7 -->
+
+                <article class="lab-card">
+                    <div class="lab-number">Lab 7</div>
+
+                    <h3>Building a Web Page with ChatGPT</h3>
+
+                    <p>
+                        Used ChatGPT to help build a webpage
+                        focused on business process improvement.
+                    </p>
+
+                    <div class="skills">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>AI-Assisted Coding</span>
+                    </div>
+
+                    <details>
+                        <summary>Explore this lab</summary>
+
+                        <p>
+                            This project involved creating and
+                            improving a webpage through multiple
+                            versions. I explored how AI can assist
+                            with coding, design, and adding
+                            interactive features.
+                        </p>
+
+                        <p>
+                            <strong>Business connection:</strong>
+                            AI tools can help businesses create
+                            digital resources and improve
+                            processes. Human review is still
+                            important for checking accuracy
+                            and quality.
+                        </p>
+                    </details>
+                </article>
+
+                <!-- LAB 8 -->
+
+                <article class="lab-card">
+                    <div class="lab-number">Lab 8</div>
+
+                    <h3>AI Social Media Assistant</h3>
+
+                    <p>
+                        Explored how AI can support social media
+                        marketing and help businesses communicate
+                        with different audiences.
+                    </p>
+
+                    <div class="skills">
+                        <span>Generative AI</span>
+                        <span>Marketing</span>
+                        <span>Content Creation</span>
+                    </div>
+
+                    <details>
+                        <summary>Explore this lab</summary>
+
+                        <p>
+                            I explored how AI can help create
+                            social media content that matches
+                            an organization's goals, audience,
+                            and brand voice.
+                        </p>
+
+                        <p>
+                            <strong>Business connection:</strong>
+                            Marketing teams can use AI to
+                            brainstorm content and adapt messages
+                            for different platforms. Human
+                            judgment helps ensure content is
+                            accurate and appropriate.
+                        </p>
+                    </details>
+                </article>
+
+                <!-- LAB 10 -->
+
+                <article class="lab-card">
+                    <div class="lab-number">Lab 10</div>
+
+                    <h3>AI Strategy and Outsourcing Decision</h3>
+
+                    <p>
+                        Examined how businesses can evaluate
+                        AI opportunities and make technology
+                        outsourcing decisions.
+                    </p>
+
+                    <div class="skills">
+                        <span>AI Strategy</span>
+                        <span>Decision-Making</span>
+                        <span>Business Analysis</span>
+                    </div>
+
+                    <details>
+                        <summary>Explore this lab</summary>
+
+                        <p>
+                            This lab focused on thinking
+                            strategically about AI and evaluating
+                            decisions about how technology
+                            should be developed or obtained.
+                        </p>
+
+                        <p>
+                            <strong>Business connection:</strong>
+                            Organizations need to consider
+                            business goals, costs, expertise,
+                            risks, and long-term value when
+                            making technology decisions.
+                        </p>
+                    </details>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="reflection" class="reflection">
+            <h2>What I Learned</h2>
+
+            <p>
+                Throughout these labs, I learned how information
+                systems can support business operations,
+                communication, and decision-making. I practiced
+                working with data, designing digital experiences,
+                and exploring how AI can support business tasks.
+            </p>
+
+            <p>
+                As a marketing and accounting student, I can
+                apply these skills to analyzing business
+                performance, improving customer experiences,
+                and making informed decisions using technology.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>IS 3060 | Introduction to Information Systems</p>
+        <p>Fall 2026 | My Class Lab Portfolio</p>
+    </footer>
+
+    <script>
+        function togglePresentation() {
+            document.body.classList.toggle("presentation");
+
+            const button = document.querySelector(
+                ".presentation-button"
+            );
+
+            if (document.body.classList.contains("presentation")) {
+                button.textContent = "Exit Presentation Mode";
+            } else {
+                button.textContent = "Enter Presentation Mode";
+            }
+        }
+    </script>
+
+</body>
+</html>
