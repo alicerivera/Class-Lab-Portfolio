@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing Campaign Request Tracker | Draft 2</title>
+  <!-- Bootstrap provides the responsive grid and mobile navigation. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --navy:#172554; --blue:#2563eb; --pale:#eff6ff; --ink:#1f2937; }
+    html { scroll-behavior:smooth; }
+    body { color:var(--ink); background:#f8fafc; font-family:Arial,Helvetica,sans-serif; }
+    .navbar { background:var(--navy); }
+    .navbar-brand,.navbar .nav-link { color:#fff; }
+    .navbar .nav-link:hover,.navbar .nav-link:focus { color:#bfdbfe; }
+    .navbar-brand { font-weight:700; }
+    .hero { color:#fff; background:linear-gradient(125deg,#172554,#1d4ed8); padding:4.5rem 0; }
+    .hero p { max-width:700px; color:#e0e7ff; }
+    .hero-label { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:.4rem .8rem; font-size:.85rem; margin-bottom:1rem; }
+    .section-space { padding:3.5rem 0; }
+    .section-heading { color:var(--navy); font-weight:750; }
+    .content-card { height:100%; background:#fff; border:1px solid #e2e8f0; border-radius:1rem; padding:1.4rem; box-shadow:0 6px 20px rgba(15,23,42,.04); }
+    .step-number { display:inline-flex; align-items:center; justify-content:center; width:2.5rem; height:2.5rem; border-radius:.75rem; background:var(--pale); color:var(--blue); font-weight:700; margin-bottom:1rem; }
+    .update-date { color:#64748b; font-size:.875rem; }
+    .status-note { background:#fff7ed; border-left:4px solid #f59e0b; border-radius:.5rem; padding:1rem; }
+    .form-label { font-weight:600; }
+    .table thead th { background:#eff6ff; color:#172554; white-space:nowrap; }
+    .status-badge { display:inline-block; padding:.3rem .55rem; border-radius:999px; font-size:.8rem; font-weight:700; }
+    .status-pending { background:#fef3c7; color:#92400e; }
+    .status-progress { background:#dbeafe; color:#1d4ed8; }
+    .status-complete { background:#dcfce7; color:#166534; }
+    footer { background:#0f172a; color:#cbd5e1; }
+    footer a { color:#bfdbfe; text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    @media(max-width:576px) { .hero{padding:3rem 0}.section-space{padding:2.5rem 0} }
+  </style>
+</head>
+<body>
+  <!-- Navigation retained from Draft 1. -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Campaign Desk</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#request">Submit Request</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tracker">Request Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero section retained from Draft 1, with links to new workflow features. -->
+  <header class="hero" id="home">
+    <div class="container">
+      <span class="hero-label">Marketing Operations · Draft 2</span>
+      <h1 class="display-4 fw-bold mb-3">Great campaigns start with clear requests.</h1>
+      <p class="lead mb-4">Campaign Desk helps teams request marketing support, keep campaign details organized, and check request progress in one place.</p>
+      <a class="btn btn-light btn-lg fw-semibold me-2 mb-2" href="#request">Submit a Request</a>
+      <a class="btn btn-outline-light btn-lg mb-2" href="#tracker">View Tracker</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- About the process: core information retained from Draft 1. -->
+    <section class="section-space" id="about">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <p class="text-primary text-uppercase fw-bold small mb-2">About the Process</p>
+            <h2 class="section-heading mb-3">How marketing requests move forward</h2>
+            <p>The marketing department supports teams that need social media content, campaign materials, promotional graphics, or help communicating an offer. Requests may come from sales, product teams, managers, or other employees.</p>
+            <p class="mb-0">Requests are collected, reviewed for details and deadlines, assigned for production, and delivered to the requester. This improved page standardizes request intake and makes sample request statuses easier to view.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-sm-6"><div class="content-card"><span class="step-number">1</span><h3 class="h5">Submit a request</h3><p class="mb-0">Share the campaign goal, audience, deliverables, and desired deadline.</p></div></div>
+              <div class="col-sm-6"><div class="content-card"><span class="step-number">2</span><h3 class="h5">Review the details</h3><p class="mb-0">Marketing checks the request and follows up if more information is needed.</p></div></div>
+              <div class="col-sm-6"><div class="content-card"><span class="step-number">3</span><h3 class="h5">Create the materials</h3><p class="mb-0">The team plans and produces the requested campaign content.</p></div></div>
+              <div class="col-sm-6"><div class="content-card"><span class="step-number">4</span><h3 class="h5">Deliver the work</h3><p class="mb-0">The completed materials are shared with the requester for use or review.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 1: Validated online campaign request form. -->
+    <!-- Required fields and basic validation reduce incomplete intake messages. -->
+    <section class="section-space bg-white" id="request">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <p class="text-primary text-uppercase fw-bold small mb-2">New Feature 1</p>
+            <h2 class="section-heading mb-3">Submit a Campaign Request</h2>
+            <p>Use this form to provide the information marketing needs to review and plan your request. Fields marked with an asterisk are required.</p>
+            <div class="status-note"><strong>Process benefit:</strong> A consistent intake form helps prevent missing details and reduces back-and-forth messages.</div>
+          </div>
+          <div class="col-lg-7">
+            <form class="content-card" id="requestForm">
+              <div class="mb-3">
+                <label class="form-label" for="requester">Your name *</label>
+                <input class="form-control" id="requester" name="requester" required maxlength="80" placeholder="e.g., Jordan Lee">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="campaign">Campaign or request name *</label>
+                <input class="form-control" id="campaign" name="campaign" required maxlength="100" placeholder="e.g., Fall product launch">
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label" for="deliverable">Deliverable *</label>
+                  <select class="form-select" id="deliverable" name="deliverable" required>
+                    <option value="">Choose one</option>
+                    <option>Social media content</option><option>Email campaign</option><option>Promotional graphic</option><option>Product or web content</option><option>Other marketing support</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label" for="deadline">Desired deadline *</label>
+                  <input class="form-control" id="deadline" name="deadline" type="date" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="goal">Campaign goal and target audience *</label>
+                <textarea class="form-control" id="goal" name="goal" rows="3" required maxlength="500" placeholder="What should this campaign achieve, and who should it reach?"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Submit Request</button>
+              <button class="btn btn-outline-secondary ms-2" type="reset">Clear Form</button>
+              <div id="formMessage" class="mt-3" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 2: Searchable status tracker for submitted and sample requests. -->
+    <!-- The tracker centralizes information and supports quick lookup by campaign or requester. -->
+    <section class="section-space" id="tracker">
+      <div class="container">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-7">
+            <p class="text-primary text-uppercase fw-bold small mb-2">New Feature 2</p>
+            <h2 class="section-heading mb-2">Campaign Request Tracker</h2>
+            <p class="text-secondary mb-0">Search requests and review their deadlines and status.</p>
+          </div>
+          <div class="col-lg-5">
+            <label class="form-label" for="searchRequests">Search by campaign, requester, or deliverable</label>
+            <input class="form-control" id="searchRequests" type="search" placeholder="Start typing to filter requests">
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead><tr><th>Campaign / Request</th><th>Requester</th><th>Deliverable</th><th>Deadline</th><th>Status</th></tr></thead>
+              <tbody id="requestTableBody">
+                <tr><td>Fall Product Launch</td><td>Jordan Lee</td><td>Social media content</td><td>2026-11-12</td><td><span class="status-badge status-progress">In Progress</span></td></tr>
+                <tr><td>November Newsletter</td><td>Casey Morgan</td><td>Email campaign</td><td>2026-11-08</td><td><span class="status-badge status-pending">Pending Review</span></td></tr>
+                <tr><td>Website Product Update</td><td>Taylor Smith</td><td>Product or web content</td><td>2026-11-05</td><td><span class="status-badge status-complete">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small text-secondary mt-3 mb-0" id="resultCount" aria-live="polite">Showing 3 sample requests. Sample statuses are for demonstration only.</p>
+        </div>
+        <div class="status-note mt-3"><strong>Important:</strong> This is a browser-only demonstration. New requests appear in the tracker during the current page session; they are not sent to a real marketing team or saved to a shared company database.</div>
+      </div>
+    </section>
+
+    <!-- Process updates retained from Draft 1. -->
+    <section class="section-space bg-white" id="updates">
+      <div class="container">
+        <p class="text-primary text-uppercase fw-bold small mb-2">Current Information</p>
+        <h2 class="section-heading mb-2">Process Updates</h2>
+        <p class="text-secondary mb-4">General reminders for employees requesting marketing support.</p>
+        <div class="row g-3">
+          <div class="col-md-4"><article class="content-card"><p class="update-date mb-2">Process reminder</p><h3 class="h5">Include the campaign goal</h3><p class="mb-0">Explain what the campaign should achieve and who it needs to reach so marketing can plan the right content.</p></article></div>
+          <div class="col-md-4"><article class="content-card"><p class="update-date mb-2">Planning tip</p><h3 class="h5">Allow time for review</h3><p class="mb-0">Submit requests early when possible, especially when several deliverables or approvals are required.</p></article></div>
+          <div class="col-md-4"><article class="content-card"><p class="update-date mb-2">Communication note</p><h3 class="h5">Keep details together</h3><p class="mb-0">Include relevant links, draft copy, brand guidance, and supporting files in the initial request.</p></article></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer retained from Draft 1. Sample contact details are placeholders. -->
+  <footer class="py-4" id="contact">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-7"><h2 class="h5 text-white mb-1">Campaign Desk</h2><p class="mb-0 small">A sample marketing operations webpage for process improvement.</p></div>
+        <div class="col-md-5 text-md-end"><a href="mailto:marketing@example.com">Email the Marketing Team</a><span class="mx-2">·</span><a href="#home">Back to top</a></div>
+      </div>
+      <hr class="border-secondary my-3">
+      <p class="small mb-0">© 2026 Campaign Desk · Demonstration project. Replace sample contact details before real use.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set the earliest selectable deadline to today's date.
+    const deadlineInput = document.getElementById("deadline");
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    deadlineInput.min = localToday;
+
+    // Sample requests make the tracker useful before a user submits a form.
+    const requests = [
+      { campaign: "Fall Product Launch", requester: "Jordan Lee", deliverable: "Social media content", deadline: "2026-11-12", status: "In Progress" },
+      { campaign: "November Newsletter", requester: "Casey Morgan", deliverable: "Email campaign", deadline: "2026-11-08", status: "Pending Review" },
+      { campaign: "Website Product Update", requester: "Taylor Smith", deliverable: "Product or web content", deadline: "2026-11-05", status: "Completed" }
+    ];
+
+    const form = document.getElementById("requestForm");
+    const formMessage = document.getElementById("formMessage");
+    const tableBody = document.getElementById("requestTableBody");
+    const searchInput = document.getElementById("searchRequests");
+    const resultCount = document.getElementById("resultCount");
+
+    // Render the request list using textContent to avoid inserting user input as HTML.
+    function renderRequests() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = requests.filter(request =>
+        [request.campaign, request.requester, request.deliverable, request.status]
+          .some(value => value.toLowerCase().includes(query))
+      );
+
+      tableBody.replaceChildren();
+      filtered.forEach(request => {
+        const row = document.createElement("tr");
+        [request.campaign, request.requester, request.deliverable, request.deadline].forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "status-badge " + (
+          request.status === "Completed" ? "status-complete" :
+          request.status === "In Progress" ? "status-progress" : "status-pending"
+        );
+        badge.textContent = request.status;
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+        tableBody.appendChild(row);
+      });
+
+      resultCount.textContent = `Showing ${filtered.length} of ${requests.length} requests. New requests are marked Pending Review; sample statuses are for demonstration only.`;
+      if (filtered.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.className = "text-center text-secondary py-4";
+        cell.textContent = "No requests match your search.";
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+      }
+    }
+
+    // Feature 1: validate the form, add the request to the in-page tracker, and confirm.
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const deadline = deadlineInput.value;
+      if (deadline < localToday) {
+        formMessage.className = "mt-3 alert alert-danger";
+        formMessage.textContent = "Please choose today or a future date for the deadline.";
+        return;
+      }
+
+      const newRequest = {
+        requester: document.getElementById("requester").value.trim(),
+        campaign: document.getElementById("campaign").value.trim(),
+        deliverable: document.getElementById("deliverable").value,
+        deadline,
+        status: "Pending Review"
+      };
+
+      if (!newRequest.requester || !newRequest.campaign || !document.getElementById("goal").value.trim()) {
+        formMessage.className = "mt-3 alert alert-danger";
+        formMessage.textContent = "Please complete all required fields.";
+        return;
+      }
+
+      requests.unshift(newRequest);
+      renderRequests();
+      searchInput.value = "";
+      formMessage.className = "mt-3 alert alert-success";
+      formMessage.textContent = `Request "${newRequest.campaign}" was added to this page's tracker with status Pending Review.`;
+      form.reset();
+      deadlineInput.min = localToday;
+      document.getElementById("tracker").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Feature 2: update the visible tracker as the user types a search query.
+    searchInput.addEventListener("input", renderRequests);
+
+    // Keep the table synchronized if the form is cleared.
+    form.addEventListener("reset", () => {
+      formMessage.textContent = "";
+      formMessage.className = "mt-3";
+    });
+
+    renderRequests();
+  </script>
+  <!-- Bootstrap bundle enables the responsive navigation toggle. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
